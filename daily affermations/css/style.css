@@ -1,0 +1,145 @@
+/* GENERAL STYLES */
+body {
+    font-family: 'Quicksand', sans-serif; 
+    color: #333; 
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif; 
+}
+
+/*  HERO SECTION */
+.hero { 
+    min-height: 80vh; /* takes most of the viewport height */
+    background-image: url('../img/backgound.png'); /* hero background image */
+    background-size: cover; /* image covers entire area */
+    background-position: center; /* image is centered */
+    background-repeat: no-repeat; /* don't repeat image */
+    position: relative; 
+}
+
+.hero h1 {
+    color: rgb(93, 74, 140);
+}
+
+/* BUTTONS */
+.btn-primary {
+    background-color: #a29bfe; 
+    border: none; 
+}
+
+.btn-primary:hover {
+    background-color: #6c5ce7; 
+}
+
+/* MODAL */
+.modal-content {
+    background: #f9f8fc; 
+    border-radius: 15px; 
+    box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3); 
+    padding: 2rem;
+    color: #5c5470;
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #6c5ce7;
+    margin-bottom: 1rem;
+}
+
+.btn-close {
+    filter: invert(35%) sepia(75%) saturate(430%) hue-rotate(220deg) brightness(100%) contrast(90%);
+}
+
+/* Modal text fade-in animation */
+#affirmationText {
+    opacity: 0; /* start invisible */
+    animation: fadeInText 0.6s ease forwards; /* fade in smoothly */
+    animation-delay: 0.3s; /* wait a little before appearing */
+}
+
+/* MODAL TEXT FADE-IN KEYFRAMES */
+@keyframes fadeInText {
+    to { opacity: 1; } /* fade in to fully visible */
+}
+
+/* SLIDER */
+.slider {
+    position: relative; 
+}
+
+/* Each slide */
+.slider .slide {
+    height: 70vh; 
+    background-size: cover; 
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+}
+
+/* Quote text inside slider */
+.slider .quote-text {
+    position: relative; /* so it sits above overlay */
+    color: rgb(125, 65, 153);
+    text-align: center;
+    max-width: 800px;
+    padding: 0 20px; /* padding so text doesn't touch edges */
+    font-size: 1.5rem;
+    font-style: italic;
+    z-index: 2; /* above overlay */
+    opacity: 0; /* start invisible */
+    animation: fadeInSlide 0.8s ease forwards; /* fade in when slide loads */
+}
+
+/* Quote author below text */
+.slider .quote-author {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background-color: #f8f8fc; 
+    color: #5c539c 
+}
+
+footer a {
+    color: #7062d8; 
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #a29bfe; 
+    text-decoration: underline;
+}
+
+/* SLIDER TEXT FADE-IN KEYFRAMES */
+@keyframes fadeInSlide {
+    to { opacity: 1; }
+}
+
+/* MOBILE RESPONSIVE  */
+@media (max-width: 768px) {
+    .slider .slide {
+        height: 50vh; /* smaller height on phones */
+    }
+    .slider .quote-text {
+        font-size: 1.2rem; /* smaller text for mobile */
+    }
+     footer ul {
+        flex-direction: column; /* stack links on mobile */
+        padding: 0;
+    }
+    footer ul li {
+        margin: 5px 0;
+    }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Share & Connect | Affirmations for the Soul</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Affirmations for the Soul</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="advice.html">Advice for the Soul</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="share.html">Share & Connect</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FORM SECTION -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Share Your Affirmation</h2>
+            <p class="text-center">Send us your favorite affirmation and we might feature it!</p>
+            
+            <!-- Simple form -->
+            <form id="shareForm" class="mx-auto" style="max-width: 500px;">
+                <!-- Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Your Email</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+
+                <!-- Message -->
+                <div class="mb-3">
+                    <label for="message" class="form-label">Your Affirmation</label>
+                    <textarea id="message" name="message" class="form-control" required></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- jQuery Validate Plugin -->
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
+
+    <!-- FOOTER -->
+    <footer class="bg-light text-center text-purple py-4">
+    <div class="container">
+        <!-- Footer Logo / Site Name -->
+        <h5 class="mb-3 fw-bold">Affirmations for the Soul</h5>
+        
+        <!-- Quick Links -->
+        <ul class="list-unstyled d-flex justify-content-center mb-3">
+            <li class="mx-3"><a href="index.html" class="text-decoration-none text-purple">Home</a></li>
+            <li class="mx-3"><a href="advice.html" class="text-decoration-none text-purple">Advice</a></li>
+            <li class="mx-3"><a href="share.html" class="text-decoration-none text-purple">Share</a></li>
+        </ul>
+
+        <!-- Copyright -->
+        <p class="mb-0 small">&copy; 2025 Affirmations for the Soul. All rights reserved.</p>
+    </div>
+    </footer>
+
+    <!-- Form Validation -->
+    <script>
+        // Wait for page to load
+        $(document).ready(function(){
+            // Apply validation rules to our form
+            $("#shareForm").validate({
+                rules: {
+                    name: "required", // must enter a name
+                    email: {
+                        required: true,
+                        email: true // must be a valid email
+                    },
+                    message: "required" // must write an affirmation
+                },
+                messages: {
+                    name: "Please enter your name",
+                    email: "Please enter a valid email address",
+                    message: "Please share your affirmation"
+                },
+                submitHandler: function(form) {
+                    // This will run when form is valid
+                    alert("Thank you for sharing your affirmation!");
+                    form.reset();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
